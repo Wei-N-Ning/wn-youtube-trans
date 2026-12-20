@@ -1,0 +1,579 @@
+00:00:0.00
+
+Here is the processed transcript:
+
+
+For such an ambition, we need the right skills, and as developers, we code. So let's sharpen those skills and start coding a better world together. This first edition of Coding a Better World Together is on clean coding and clean architecture, and who better to teach us more about this than Mr. Clean Code, aka Uncle Bob, the one and only Robert C. Martin.
+
+Uncle Bob has an impressive career in the IT industry; he has been working there for more than 40 years. He always had a keen eye for what makes a developer a good developer, and he shares his views as often as possible and will do that here in these coming two days. Also, he is one of the authors of the Agile Manifesto and the Manifesto for Software Craftsmanship.
+
+He hates it that the Agile movement has been taken hostage by consultants and conference organizers, with them abandoning the programmers and, by abandoning the programmers, they abandoned the values and discipline of craftsmanship. And I think that's a very sad message. But Uncle Bob stays positive and keeps sending out that message of craftsmanship, so please welcome Robert C. Martin, better known as Uncle Bob.
+
+Okay, hello, I'm Bob, and by the way, thanks to everybody who brought me in here; that was awfully nice of you. It's a pleasure to be here, thanks to Rob A Bank and everybody who made this possible. Special thanks to Shirt From Wanna Flex; she was kind of the catalyst for this entire event. How many of you are programmers? See, you're my tribe! I don't care if you're young or old, or black or white, or a man or a woman – I don't care who you like or who you love, if you...
+
+
+00:03:11.90
+
+
+Message of craftsmanship so please welcome Robert C Martin, better known as Uncle Bob. Okay, hello I'm Bob, and by the way, thanks to everybody who brought me in here; that was awfully nice of you. It's a pleasure to be here. Thanks to Rob A Bank and everybody who made this possible; special thanks to Shirt from Wanna Flex, she was kind of the catalyst for this entire event.
+
+How many of you are programmers? See, you are my tribe! I don't care if you're young or old, black or white, a man or a woman. I don't care who you like or who you love; if you are a programmer, you are part of my tribe, and I and we all together share a passion for something, and we can communicate it about it in a way that most other people can't, and so that's something that we should cherish together.
+
+How far away is the Sun? Five why do people know this? And, and it's as in it's a strange thing tonight I said five minutes; you meant five light minutes. The actual number is eight light minutes, but why would you care how many light minutes away the Sun is? Does someone know it in kilometers or miles? How many, how many kilometers away is the Sun? Good, 150 million kilometers, that's a more human measurement than eight light minutes. Good; of course, if somebody is eventually going to say it's one astronomical unit and thank you for that.
+
+How do we know that the Sun is 150 million kilometers away? Somebody read it in a book or something, is it so? Who is the first person to calculate the distance to the Sun? This person lived 2,500 years ago; his name was Aristarchus. Let me show you the technique he used because it's a fascinating technique.
+
+Oh my goodness, I get a couch to sit on in everything, hmm now let's see here's the Sun, here is the moon and here's the earth, and this line right here is the line that divides; I should probably do that the other way, I shouldn't. The line that divides the night side of the moon from the day side of the moon.
+
+Now if you are standing on the earth and you are looking at the moon, and you see that the moon is exactly half phase then you know that this angle is a right angle. If you could measure this distance, the distance from the earth to the moon, and if you could measure this angle right here, then you could calculate the distance to the Sun because you'd be trying to calculate that side of the triangle.
+
+
+00:06:20.48
+
+
+Here is the line that divides. I should probably do that the other way, I shouldn't, the line that divides the night side of the moon from the day side of the moon. Now, if you are standing on the earth and you are looking at the moon, and you see that the moon is exactly half phase, then you know that this angle is a right angle. If you could measure this distance, the distance from the earth to the moon, and if you could measure this angle, right here, then you could calculate the distance to the Sun because you'd be trying to calculate that side of the triangle.
+
+Now, this angle here we can measure because you can get outside and see the moon in the sky, and the Sun at the sky at the same time. She might as well measure that angle and then the problem is to measure this distance, the distance from the earth to the moon. We'll come to that in a minute.
+
+Aristarchus did these initial measurements, and he got the angle measurement off by a factor of 10, which made his whole calculation off by a factor of 10. Although that's actually not bad because you can imagine 2500 years ago he didn't have an awful lot of instrumentation to measure that angle, and how do you measure that angle? You have to find the exact center of the moon, and then you have to find the exact center of the Sun, and it's difficult to stare at the Sun for any length of time to find the exact center.
+
+And then you have to measure the angle, and it's a very very tiny angle; it's actually a very close to 90 degrees, the difference from 90 degrees is about point three degrees, and he couldn't measure that precisely. So he actually measured 3 degree difference; he thought it was 87 degrees, but then he went ahead and did the rest of the math.
+
+Now, how do you find the distance to the moon? Well, he reasoned this way: here's the Sun, here's the earth, here's the moon at the moment of lunar eclipse. The shadow of the earth is covering the moon; the shadow of the earth is roughly the diameter of the earth. How long does the moon spend in that shadow? Well, he measured that time to be about three hours. How long does it take the moon to make a complete circuit of the earth? That's close to 28 days.
+
+So, that gives you a nice ratio; it is the ratio between this, the Earth's diameter, and the circumference of the moon's orbit from which you can calculate the radius of that circle and get the distance to the moon in earth diameters. So now we need to know the size of the earth. Now, Aristarchus did not know the size of the earth, and he didn't bother to calculate it.
+
+It was another Greek who calculated the size of the earth, and his name was Eratosthenes about 30 years later. And he reasoned it this way: he said, all right, look here's the earth, here's the Sun, and a stick in Alexandria, Egypt, on the first day of summer at noon will not cast any shadow; the Sun is perfectly overhead.
+
+But at the exact same moment, 500 miles away in the Egyptian town of Memphis, the stick casts a shadow of seven degrees. He measured the distance by timing the trip on a camel now it's pretty easy to do the math: 360 divided by seven times 500, and you get the circumference of the earth.
+
+You divide that by PI, and you get the diameter of the earth; you plug that into the rest of the math, and you can calculate the size of the earth.
+
+
+00:09:15.22
+
+
+And he reasoned it this way. He said, "Look, here's the earth and here's the Sun, and a stick in Alexandria, Egypt, on the first day of summer at noon will not cast any shadow, for the Sun is perfectly overhead." But at the exact same moment, 500 miles away in the Egyptian town of Memphis, the stick casts a shadow of seven degrees. He measured the distance by timing the trip on a camel.
+
+It's pretty easy to do the math: 360 divided by seven times 500 and you get the circumference of the earth; divide that by π and you get the diameter of the earth; plug that into the lunar equation to get the distance to the moon, and plug that into the solar equation to get the distance to the Sun. Aristarchus calculated that the Sun was 10 million miles away, or 15 million kilometers away.
+
+So, he was off by a factor of 10. That's not bad for some guy 2,500 years ago without any instrumentation. That is the power of human reasoning; he just studied the situation long enough and gathered enough data to come up with a pretty good answer. His answer, his solution to the distance of the Sun, was not bettered until 1630.
+
+So, for 2,000 years that was the best measurement we had of the distance to the Sun, and even back then it set the scale for the solar system in a way that nobody had expected. Of course, this is not what we're supposed to be talking about; is it right? We're supposed to be talking about clean code.
+
+This talk is clean code, and I have you, I believe, for two 90-minute sessions on this topic, so we ought to be able to cover a fair bit of ground here. And I'm not going to go through that. Instead, I will go through this – this is a cartoon I found in a magazine several years ago, and I thought it was particularly poignant.
+
+The only valid measurement of code quality is WTFs per minute coming out from behind the door where the code review is taking place. And you look at the code; the door on the left, and you realize that's probably pretty good code because there's not that many WTFs coming out from behind that door. On the other hand, that door on the right must have some pretty bad code behind it because there are a whole bunch of WTFs coming out from behind that door.
+
+What we are going to be talking about over the next several hours is how to get behind that door on the left – how are we going to make our code good enough to survive a code review such that our peers are not tearing their hair out trying to figure out what the hell our code does?
+
+Why is this important? How many computers are in this room right now – thousands. Good answer. How many computers do you have on your body at the moment? Now, I can do this count with you; I have my iPhone. How many processors are in here? Eight. You think it's eight; I don't know how many it is – there's the main processor in the screen, the processor and the Wi-Fi processor, the GPS processor, the Bluetooth processor... It's got to be a bunch of others.
+
+I am holding in my hand an amount of computing power that exceeds the computing power of the world.
+
+00:12:27.53
+
+
+How many computers are in this room right now? Thousands, good answer. How many computers do you have on your body at the moment? Now I can do this; count with me. I have my iPhone, how many processors are in here? Eight, you think it's eight, I don't know how many it is. There's the main processor in the screen, processor and Wi-Fi processor, GPS processor, Bluetooth processor - it's got to be a bunch of others, I don't know.
+
+There's a bunch of processors sitting in here; I am holding in my hand an amount of computing power that exceeds the computing power of the world in 1980, which is pretty interesting. And you know we all have one and what do we do with it? We play Angry Birds right, which if you think about it, it's pretty cool. Angry Birds, that's a great program; virtual reality and everything, right on the screen.
+
+Got some more processors on me; let's see. I've got my earbuds, hmm... how many computers are in here? Well, there's one for each air bud, and the case has got at least three in here what else do I have on me? I've got this microphone thing - you think there's some processors in there? Probably, it's probably a processor in there.
+
+So on my body, I have several dozen computers just working away helping me give a talk. Now look around the room; how many computers are in the walls and the ceiling? This camera up there... got to have processors in them. There's these lights here; I imagine there's processors in those because looks like they're robotic.
+
+And oh, Jesus, there's stuff on the ceiling, I don't know what it is - probably processors in it. There's the speaker's speakers; nowadays, it is cheaper to put a little digital signal processor in a speaker or a microphone and filter out 50-cycle hum than it is putting an inductor and a capacitor in there.
+
+That digital signal processor got some C code that does fast Fourier transforms and is written by some 22-year-old at 3:00 in the morning. Got speakers, microphones, got smoke detectors, get signs yet exit sign - there, there's a processor in that exit sign. Does it have a battery in it? Is that battery being charged? Is there a little processor sitting there monitoring the trickle charge going into that battery?
+
+How often do you interact with a software system? No, not you; how often does your grandmother interact with a software system if you have a grandmother? But how often in our society today is it impossible to go more than 60 seconds without interacting with the software system because there's nothing you can do in our society without interacting with the software system?
+
+You can't talk on the phone, you can't watch TV, you can't microwave popcorn, you can't wash the dishes or your clothes, you can't dry your clothes, you can't drive anywhere without interacting with the software system. How much code is in a modern car? How many lines of code are there in a normal old modern car? A Tesla's way over the top just for a normal old modern car.
+
+
+00:15:31.12
+
+
+Our society today, it is impossible to go more than 60 seconds without interacting with the software system because there's nothing you can do in our society without interacting with the software system. You can't talk on the phone; you can't watch TV; you can't microwave popcorn; you can't wash the dishes or your clothes; you can't dry your clothes; you can't drive anywhere without interacting with the software system. How much code is in a modern car? How many lines of code are in a normal old modern car like a Tesla? A Tesla's way over the top, just a normal old modern car how many lines of code are in that? It's over 100 million.
+
+You get into your car, you start to drive; there's a hundred million lines of code executing in that car. Most of it, of course, is in the entertainment system and the GPS system, and all that nonsense. But there's a fair bit of code running in the engine when you put your foot on the brake. Do you believe that there's a cable that runs from the brake pedal to the calipers that squeeze on the disk or do you realize that there are if statements in the way? And who wrote those if statements? If statements that are going to decide whether or not to stop the car when you push on the brake?
+
+How many people have died because of failures in those if statements? Dozens, there are dozens of people who have died in automobile accidents because the software that controlled the brakes and the accelerator failed for some stupid reason. You and I are killing people now; we didn't get into this business to kill people. Most of us are programmers because one day we walked into a store and we saw some dumb computer on a rack, and we typed five lines of basic to put our name into an infinite loop and we saw our name going up the screen or what? Yeah, that's what I want to do for the rest of my life. But now we're killing people; we didn't want to get into a business where you could do that.
+
+Not only can you kill people with software, but you can also lose massive fortunes. Who knows about Night Capital? Who's heard about the fiasco at Night Capital about six years ago? Right, I'm not going to go into all the details; just some guy made one dumb mistake and it was just a little dumb mistake. But he managed to lose 450 million dollars in 45 minutes. Our society runs on software; nothing happens in our society without software nowadays.
+
+Didn't used to be that way wasn't that way in the 1960s, wasn't that way in the 70s, wasn't that way in the 80s, but today our society runs on software. There is nothing you can do without software; you cannot buy anything, you cannot sell anything, you cannot pass a law, you cannot enforce a law, you can't get insurance policies, you can't get claims from insurance policies, you can't get money out of the bank without software. Software runs everything, and our society does not yet realize just how deep it is on software.
+
+You and I probably don't realize it very well just how dependent everything is on software, and who writes that software? We do; we rule the world. Other people think they rule the world.
+
+00:18:29.44
+
+Here is your nicely-formatted, student-readable textbook-like text with perfect punctuation:
+
+
+In the 80s, but today our society runs on software. There's nothing you can do without software - you cannot buy anything, sell anything, pass a law, or enforce a law without it. You can't get insurance policies, claims from insurance policies, or money out of the bank without software. Software runs everything, and our society does not yet realize just how deep an engine it is on software. We probably don't realize it very well, but we rule the world - other people think they rule the world, then they hand those rules to us and we write the rules that run in the machines that govern everything.
+
+We need to talk to people about taxes now. Since we rule the world, it seems fair that we shouldn't have to pay any taxes, but we'll come back to that later. Does society understand just how dependent it has become on us? The answer is no - not yet, although there have been hints and moments when we thought maybe society would wake up to this fact.
+
+The events that will eventually cause society to wake up are when some poor programmer does one dumb thing and kills 10,000 people at a shop. It's not hard to imagine what that would be like - seven dozen ways you could kill 10,000 people with a little software failure. When that occurs, and you know it's going to occur at some point in time, some poor software idiot is going to do some dumb thing and kill 10,000 people. And when that occurs, the politicians of the world will rise up in righteous indignation as they should, and they will point their finger right at us.
+
+You might like to think, "Oh no, they're not gonna point their finger at me; I'll point my finger at my boss or my company, because it's not me." But we saw what happened when the CEO of Volkswagen North America testified before the American Congress about why the software in Volkswagens was cheating the Environmental Protection machines in California. And the Congress asked that CEO how could you have let this happen, and the CEO answered, "It was just a couple of software developers who did this for whatever reason." Now he was right - it was a couple of software developers who did it, although they knew exactly why they were doing it.
+
+By the way, those software developers are in jail now as they should be. So when the event occurs and the politicians are eyes up and say, "We gotta do something about these programmers; they're out of control," we'd better have an answer for them because if our answer is, "You know my boss told me we had to get it done by Tuesday," that will not suffice. The politicians of the world will hang their heads in disappointment and shame, and they will do the one thing that we don't ever want to happen.
+
+
+00:21:33.49
+
+
+The way those software developers are in jail now, as they should be. So when the event occurs and the politicians are upset, saying "we got to do something about these programmers; they're out of control" and point their fingers at us, saying, "okay, how could you have let this happen?" We'd better have an answer for them because if our answer is "you know my boss told me we had to get it done by Tuesday," that's not an acceptable answer. If that's our answer, the politicians of the world will hang their heads in disappointment and shame, and they will be disgusted. And they will do one thing that we don't ever want them to do: they will legislate; they will regulate; they will tell us what languages we can use, what platforms we have to write on, what courses we have to take, what books we have to read, what processes we have to follow, and what signatures we have to get. And we will all become civil servants.
+
+I would like to avoid this so how do you avoid it? Well, you get there first by establishing the ethics of software development. What is our ethics? Do we have a stated set of ethics? Do we have a set of standards, a set of moral standards that all programmers follow? Do programmers take an oath to uphold a set of standards, a set of ethics? We don't have that; we don't have a profession because of that. Because in order to have a profession, you have to have something you profess, and we don't profess anything at this point in time.
+
+We're going to have to come up with this; we're going to have to learn to adopt a set of standards and ethics so that when the politicians of the world do point at us and say "how could you have let this happen?", we can respond by saying, "look, this was a horrible accident, and we regret it, but it was not due to our negligence. We can prove it was not our negligence because here are the standards that we enforce; here are the morals that we adhere to; these are the ethics that we claim to profess."
+
+And if we can say that to the politicians of the world then when the politicians of the world decide to regulate us, they will know how to do it because they will simply take the rules that we've already invented and turned them into law. This is what's happened to doctors; this is what happened to lawyers; this is what happened to architects so it's going to have to happen to us as well.
+
+And so you and I have to begin this thought process on what our ethics are, what do we value? What is it that a software developer holds dear? And one of those things had better be the cleanliness of code. So let's talk about that now.
+
+
+00:24:47.71
+
+
+All right, the rest of you should have heard of him by now. So, do a little bit of research on Kent Beck; he's one of the leaders in the field, he wrote a book some time ago called Implementation Patterns that was the name of the book and, in that book, he said that the book was based on a fragile premise, and the fragile premise was that good code matters. And when I read that in his book, I scratched my head and I thought why would Kent Beck have said that? That was a fragile premise; it seems to me that it's a very rock-solid premise. But yes, good code matters, and it matters for a whole bunch of very powerful reasons.
+
+For example, why are we so slow? Why our programmers so slow? Oh, here has worked on a greenfield project, a project where there's no code. Ah, bunch of you how fast can you go? Those first few days where there's no code and someone comes to you and says, "Can you get a feature done?" And you think yes; you start writing code, and code pours out of every orifice of your body, and you get that feature working. And everybody goes, "Whoa, you got that working fast! It only took you a few days." We're programmers; can you do it again? Yes, come back to that team a year later; can you get a feature working for us? Hmm, tricky probably gonna take us six months. He used to be able to do that in a couple of days, yeah, but you don't know how messy this system has become.
+
+Why if we touch even one line of code all hell could break loose? Here's the thing that happens to software teams right; they start out fast, they start out with a beautiful design and they start out lovely. In there, fast, and they write features, and everything's working great, but they make a mess because they want to go fast. They make a mess, and as the mess builds, the team gets slower and slower until they bottomed out at 1% of their original productivity. And there's a "but." What are you going to do about this? Let's say you're a manager right, and you've got his team; this team's been working on this software for two years now, and they can't get anything done no feature can get done in less than you know six months. And even then it's going to be late, and it won't work. What do you know is the real world for managers? What are you going to do as a man if you've made promises to people? You have; you've set plans out there, there's people expecting features, and the teams cannot deliver those features what are you going to do as a manager?
+
+What would your option be? You got to go fast somehow. Add more people right that's what you do. You have to double the staff, everyone knows you go twice as fast if you double it, and you're laughing because you know this is nonsense. You can't go faster by doubling the staff adding more people.
+
+00:27:47.56
+
+
+What do you know is the real world for managers? What are you going to do as a manager if you've made promises to people, have you set plans out there? There's people expecting features, and the teams cannot deliver those features. What are you going to do?
+
+You got to go fast somehow; add more people right, that's what you do. You have to double the staff; everyone knows you go twice as fast if you double it. And you're laughing because you know this is nonsense. You can't go faster by doubling the staff, adding more people does not make you go faster.
+
+What does it do? The moment you decide to add new people to a team, what happens to that team? It slows down. Why? Because the new people suck the life out of the old people for months. Now, you're kind of hoping that those new people will get smart after a while and then productivity will rise.
+
+But there's another effect that kicks in: who's training the new people? The people who made the mess in the first place. And in fact, it's not the old people training the new people; it is the old code that trains the new people. The new people are thrown into the fire; they've got to make some sense out of this system.
+
+They read the old code, and they say to themselves, "Oh, I see how things are done around here." They emulate it, of course, and just continue to make the problem worse. And the code gets messier and messier no matter how many people you add to the team.
+
+And nothing you do can make that productivity rise; that's why programmers are slow because they make a mess. If they didn't make a mess, they'd be fast. If you could keep the code clean, it wouldn't be a mess. You could add new features; they would get added in a reasonable amount of time as long as you could continue to keep the code orderly and clean.
+
+We're going to talk about a number of strategies for doing that but I wanted to impress that point on you pretty thoroughly: we go slow because we make messes. What drives us to make the mess? The desire to go fast; we make the mess because we think, "I got to get done quickly." They're expecting me to get a lot of stuff done, and I got it. I got to just get it done.
+
+Oh, it worked! How many of you have done this? It's hard to get code to work. You struggle to make the code work, so you're working on the code and you're trying to get it to work. It's not working, and you're sitting in the debugger and you're single stepping through it, and you're trying to make it work.
+
+In and then all of a sudden it works; Sookie don't anybody breathe move carefully and I'll check it in Co God thank you! That's the wrong thing to do. The fact that you got it working is only half the job. Once the code works, that's when you have to clean it.
+
+No one writes clean code first; nobody does because it's just too hard to get code to work. So once the code works, it will be a mess. Human beings do not think in nice straight lines; they don't think in if statements and while loops. They cannot foresee the entire algorithm so we piece the thing together, we cobble it together with wire and scotch tape, and then it suddenly works.
+
+So we're not quite sure why that's the moment when you say, "All right now I need to clean it." How much time do you think you'll spend on cleaning up a mess like this?
+
+00:30:59.73
+
+Here is the processed transcript:
+
+
+You got it working is only half the job. Once the code works, that's when you have to clean it. Nobody writes clean code first; nobody does because it's just too hard to get code to work. So, once the code works, it will be a mess. Human beings do not think in nice straight lines; they don't think in if statements and while loops; they cannot foresee the entire algorithm. So, we piece the thing together, we cobble it together with wire and Scotch tape, and then it suddenly works. So, we're not quite sure why, and that's the moment when you say, "All right, now I need to clean it." How much time do you invest in cleaning it? Roughly the same amount of time it took you to write it, and that's the problem: nobody wants to put that effort in because they think they're done when it works. You're not done when it works; you're done when it's right.
+
+And if you adopted that attitude, well, then the code would stay clean, and you would never go through the slow-down. More to say about this later. You have all these slides I never actually used; they tell the whole story, but I just kind of winged it anyway. Dad, oh damn, boom boom! Oh, here's a good one: let me stop there. Memorize this one: the only way to go fast is to go well. Somebody said today, you know, twice as fast, twice as proud. Okay, fine; how do you go fast? You go well, twice as well, twice as proud. We might go fast too.
+
+The only way to go fast is to do a good job. If you do a lousy job, you're going to go slow. Donna diva! What is clean code? Alright, who knows who this guy is – Grady Booch, what a great name! If your name is Grady Booch, everybody knows your name because who wouldn't know that name? Well, that's not Granny Boots; that's Yarnís Tristram. Sorry, I picked up the wrong side; this is your nest rooster. Who knows who that is – he's Danish; does that matter? I guess not. Okay, so yeah, Mr. Strip, and who is he? C++! He made the language C++. That's correct.
+
+So, I wrote to Yarn, and I said, "Jana, what does clean code mean?" And he said, "And this is very typical of Jana; he said, 'I like my code to be elegant and efficient.' And then he said, 'Clean code does one thing well. One thing well!'" Now, this one thing idea has been around in software for 40 years or more – people are always writing about how a function should do one thing and one thing well. It's a very, very old idea. And Grady Booch echoes it here. But what does "one thing" mean? It seems to be a kind of subjective, subjective measure.
+
+What does it mean for a function to do one thing well? I think I know the answer to this, and I'll tell you a little bit later. I think I have a completely objective way to measure one thing. And if you if you adhere to that objective way, it transforms the structure of your code remarkably. There's Grady Booch – it was in there somewhere. Grady Booch, the chief scientist at Rational.
+
+
+00:33:55.51
+
+
+Writing about how a function should do one thing and one thing well, it's a very old idea that Stripes echos here. But what does one thing mean? It seems to be a kind of subjective measure. What does it mean for a function to do one thing well? I think I know the answer to this, and I'll tell you a little bit later.
+
+I think I have a completely objective way to measure one thing, and if you adhere to that objective way, it transforms the structure of your code remarkably. There's Grady Booch; he was in there somewhere. He wrote a book in 1988 called Object-Oriented Software Design with Applications. Anybody read that book? Late eighties, do we have any babies born then? Yeah, okay, good. Alright, so that's fine.
+
+That fascinating book on object-oriented design. Grady Booch is also the first person I believe to have had the title chief scientist; he invented that and Rational said, "Yeah, you can be the chief scientist." And ever since then, everybody's wanted to be a chief scientist at some company somewhere.
+
+I asked Grady what's clean code, and he said, "Clean code is simple and direct. Fine." And then he said, "Clean code reads like well-written prose." Have you ever read code that reads like well-written prose? What does that mean? Well, I think I know what that means, and I think I can show you what that means as we go along.
+
+I think I can tell you what code that reads like well-written prose means. Let's go to Michael Feathers; I wrote to him and said, "Hey, Michael, what's clean code?" And he said, "Clean code always looks like it was written by someone who cares." What a lovely statement! That's a good attitude, right there.
+
+Clean code always looks like it was written by someone who cares. When's the last time you read a module and your thought as you were reading module was, "The author cared about me"? The author cared about everybody else who is going to be reading that code? When's the last time you had that experience?
+
+The author of this code cared about me very interestingly. And by the way, it brings up a fascinating point. What's your job? You may think that your job is to get code to work; that's not your job. That's only half of your job. The more important part of your job is that you must write code that other people can maintain and use and make work.
+
+If you hand me code that works perfectly, but I can't understand it, then as soon as the requirements change, that code is useless. On the other hand, if you give me code that does not work, but I can understand it, then that's a different story.
+
+00:36:54.02
+
+Here is your nicely-formatted, student-readable textbook-like text with perfect punctuation:
+
+
+Code cared about me very interesting and by the way it brings up a fascinating point. What's your job? You may think that your job is to get code to work, but that's not your job; that's only half of your job, and it's the least important half of your job.
+
+The more important part of your job is that you must write code that other people can maintain and use and make work. If you hand me code that works perfectly but I can't understand it, then as soon as the requirements change, that code is useless. On the other hand, if you give me code that does not work but I can understand it, I can make it work; it's much more important that your peers be able to understand the code you write than it is to communicate with the computer.
+
+It is more important to communicate with your peers using a programming language than it is to communicate with the computer because if you do that well, somebody will make it work. The last one word Cunningham - who knows? Who worked Cunningham is somebody heard the name; you know what that isn't few of you do I said know. You'll know who he is as soon as I tell you; he's the guy who invented the wiki.
+
+He invented the wiki out of 19 lines of Perl in 1990, something or other. Put it up on the website by the way - the very first wiki is still alive. You can get to it if you want to; the URL is c2.com. By the way, it's full of fascinating stuff - all kinds of design pattern stuff and extreme programming stuff and agile stuff because it was there at the beginning.
+
+I asked Ward Ward what's clean code, and he said this: You know, you're working on clean code when each routine you read turns out to be pretty much what you expected. When's the last time you read code and as you're reading it, it was pretty much what you expected? You're reading along, and you're going, 'Yeah, yes, yep, yep, yes.' That's good clean code, and that's what we're gonna pursue over the next few hours.
+
+Now I want to go to a different part of this presentation. Let me just cycle up here now. I've been preaching for a while now; I think we've got a little bit of time left - I think I would go till 10:45 if I remember correctly, so we've got enough time for this. That's good. I am going to put some code on the screen; it'll be three pages of code. I will give you one minute per page, and the last page is half a page, so you'll get two and a half minutes.
+
+The code is Java; if you're a C# programmer, you won't be able to tell the difference because they're the same language, right? Read the code.
+
+
+00:40:10.61
+
+Here is the processed transcript:
+
+
+To a different part of this presentation, let me just cycle up here now. I've been preaching for a while now, and I think we've got a little bit of time left; I think I would go till 10:45 if I remember correctly, so we've got enough time for this that's good.
+
+I am going to put some code on the screen; it'll be three pages of code. I will give you one minute per page, and the last page is half a page, so you'll get two and a half minutes. The code is Java, if you're a C-sharp programmer, you won't be able to tell the difference because they're the same language, right? Read the code, figure out what it does, and then when we're done, I'll ask you what it does, and we will begin now.
+
+What that could do, what said a good; it generates HTML, and you knew that because the very last line was "get HTML" - good. What was the name of the function? Testable HTML - good. So, we got the first line in the last line; what the middle do? Some of you may have gotten the idea. Let me let me just walk you through it. I'm not going to walk you through the whole thing; I'll just tell you what it does. This is a little bit of code in a tool called Fitness, fitness is a wiki. Some of you may have noticed that it was a wiki. Fitness is also a testing tool that allows customers and QA people to define acceptance tests.
+
+
+00:43:48.03
+
+
+What was said, a good it generates HTML and you knew that because the very last line was get HTML, good. What was the name of the function, testable HTML? Good, so we got the first line in the last line, what the middle do, so some of you may have gotten the idea, let me just walk you through it. I'm not going to walk you through the whole thing; I'll just tell you what it does. This is a little bit of code in a tool called Fitness, fitness is a wiki, some of you may have noticed that it was a wiki. Fitness is also a testing tool; it allows customers and QA people to define acceptance tests in the form of pages.
+
+Now, if you are used to a testing environment, you know that tests typically have setups and tear downs in this tool, those setups and tear downs are on different pages. So, the job of this code is to take every test page, and then find all of the setups that are appropriate and prepend them, and find all the tear downs that are appropriate and append them, and then take the whole thing and generate HTML and feed it into the testing engine. That's what this function does; it ends up setups and tear downs to a test page.
+
+What was the name of the function? Testable HTML, terrible name for a function by the way. That's a noun; you don't want nouns as function names; function names should be verbs because functions do things. Now, let's look at this function a little bit more; there's quite a few bad things going on in here.
+
+When we read a little bit here, let's see, we've got this nice thing right here that first line, wiki page, and if you're a programmer in this environment, you see that and you kind of heave a sigh of relief because the wiki page is the highest level abstraction in this system; it gives you a great comfort to know that you can recognize that first line. The next line creates a string buffer so now we are going from the highest level concept in the system to one of the lowest level things in a Java program.
+
+This is rude, the programmer is being rude, the programmer is taking you from the heights to the depths in the span of one line. There is a fundamental rule for a function, and the rule is that every line of a function should be at the same level of abstraction and that level should be one below the name.
+
+What's happening here? Well, look I mean heck; he goes to the wiki page first, and then to the string buffer so up and down, and then he goes to a slightly high-level thing that's the page attribute, and then he's got an if statement, another wiki page that's nice and high level. Page crawler that looks like it must be high level; ooh there's a null check that's pretty low level isn't it? You keep on reading down, and you get to hear a dot is that dot important does that dot have to be there? You're the programmer trying to understand this code what does the meaning of that dot.
+
+We've gone from the highest-level concepts to adopt this is route now why is the code written this way? Well, the code is written this way because this is how you write code when you are writing code; your brain does this oscillation from high to low level and it works like this. You sit there and you're writing the code; you think all right I'm gonna need a wiki page all right get the wiki page okay, I'm gonna need a string buffer ok, string buffer okay.
+
+
+00:46:57.57
+
+
+That dot has to be there, you're the programmer trying to understand this code. What does the meaning of that dot? We've gone from the highest level concepts to adopt this is route now why is the code written this way? Well, the code is written this way because this is how you write code when you are writing code; your brain does this oscillation from high to low level and it works like this: you sit there and you're writing the code. You think all right, I'm gonna need a wiki page; all right, get the wiki page. Okay, I'm gonna need a string buffer; okay, string buffer. Okay, I better check something; all right, if statement. Oh, it might be null; check for now. Okay, this is the way your brain works right as you're writing the code.
+
+So as you're writing the code, you are of course creating this code that goes up and down the abstraction levels which is rude not to the author but to the reader. The mistake that the author here made is that the author got all this working and then didn't fix it. So let's continue. We've got all this up and down stuff and you can kind of see that obviously I want you to focus though on this null check which is followed by a page crawler which is followed by three appends: null check, page crawler, three appends.
+
+Oh look, now check page crawler, three appends; now check page crawler, four appends. What's the extra pen who sent line in? Is that line end important that line end has to be there? No check, page crawler, three appends. This is very clear what the programmer did here. The programmer got the first quarter of this working and then like any good programmer did a copy-paste and he fiddled that part into working; copy paste, he fiddled that into working; copy paste, he fiddled that into working; perfectly normal way for a programmer to behave when they're trying to get it to work. He just didn't go back and fix it; he left it in this intermediate working state.
+
+Now by the way, the offer very well could have been me; it's not unlikely that I wrote this code although it's possible someone else did too. So I'm not claiming authorship of it but I do claim that many years later I saw this code and thought an analysis ugly. I should fix it so I started to refactor it let me show you the intermediate refactoring this is not the final refactoring; it is just a refactoring that all was about halfway through.
+
+I'll give you about ten seconds to look this over what's that do first of all did anybody notice that the original function was completely surrounded by this if statement? It was but it was kind of buried very hard to see in that original code. Here you can kind of see immediately it's all about this if statement so most of this code doesn't get executed unless this is a test page.
+
+Take a look at that if statement the if statement fascinating because it uses a variable, the variable is called "is test page" now "is test page" is defined right above it; this is called an explanatory variable. The only purpose is to explain what the code does.
+
+
+00:50:3.54
+
+
+What's that do? First of all, did anybody notice that the original function was completely surrounded by this if statement? It was, but it was kind of buried very hard to see in that original code. Here you can kind of see immediately it's all about this if statement so most of this code doesn't get executed unless this is a test page.
+
+Take a look at that if statement; the if statement is fascinating because it uses a variable—the variable is called "is test page." Now, is test page is defined right above it, and this is called an explanatory variable. The only purpose for that variable is to explain what its contents is, and the contents is what you would have put in the if statement page data that has attribute colon test.
+
+Well, I think it reads a lot better to say "if is test page." This is one of the ways you get code to read like well-written prose. You construct well-written prose from the names of variables and functions now if you read further we get the wiki page fine and we get the string buffer so we're still going up and down the abstraction hierarchy a little bit, and that's that's still bad but okay.
+
+After that, we include the setup pages; we append the content; we include the teardown pages; we set the content, and convert it all to HTML. It's not very hard to understand what this code is doing. Still some problems with it—it's got a much better name, "render page" with setups and tear downs—that's better maybe it should be rendered test page with setups and tear downs but okay.
+
+Looks like a pretty good name; reasonable structure things are getting better here. Why is this better? What makes it better? Why is it easier to understand? It's smaller—that's the reason. You don't need any other reason besides that. It's smaller, and if smaller is better, well let's turn that knob up to 10, let's make it really small.
+
+Here, let me show you where it finally ended up—that's the final refactoring of this function, "render page" was set up some tear downs if it's a test page include the setups and tear downs converted to HTML takes you know time to understand this function. This function is polite why is it polite? What do I mean by polite?
+
+So there's anybody studied journalism here? You know how to write a paper—the rules for writing an article or writing a paper are very, very simple. You start with the title, the headline, the title right then you have a paragraph usually called the synopsis or the abstract it's usually one paragraph and it describes everything in the in the paper in high-level terms.
+
+And then the next paragraph down is slightly more detailed, the paragraph after that is a little more detailed than that and as you read downwards the detail increases until you get to the bottom where there's all the names and dates and guilty parties and everything like that. This is polite it's polite because of what it allows the reader to do—it allows the reader to escape early.
+
+What is your algorithm for reading the news given a webpage up with the news? How do you read it or you scan it?
+
+
+00:52:58.74
+
+
+Paragraphs and it describes everything in the paper in high-level terms, and then the next paragraph down is slightly more detailed, the paragraph after that is a little more detailed than that, and as you read downwards, the detail increases to get to the bottom where there's all the names and dates and guilty parties and everything like that. This is polite because of what it allows the reader to do; it allows the reader to escape early.
+
+What is your algorithm for reading the news given a webpage up with the news? How do you read it or scan it for a headline that you think is interesting, okay? If that headline's interesting, I'll read the first paragraph. You read the first paragraph if it's still interesting, you read the second paragraph, if it's still interesting, you read the third paragraph, and if it's still interesting, you read the fourth paragraph. Notice the while loop here; and you exit that while loop as soon as you get bored. That's how you read everything in the news; nobody ever reads the whole article – you just read until you're bored and then you get out. This is polite; it is polite to allow the reader to exit early.
+
+This is polite because of what it allows the reader to do; it allows the reader to escape early if you or some guy and you saw a call to that function, render page. We'll set up some paradigms and you said, "Gee, I wonder what that function does," and then you went here within three seconds, you know what this function does at a very high level, not a detailed level maybe you just wanted to know, oh yeah, okay if the test paid you include sit-ups and turnouts. Okay, and you get out early.
+
+There was no way to get out of this code at all is to understand it all completely, including all the dots, and it would have taken you thirty minutes – thirty minutes you would have poring over this code wondering what the devil is this guy doing why is he doing it this way what's good and at the end of that thirty minutes you would have finally gone oh if the test page, he's including the setups and tear downs. Why the hell didn't he say that? How did I get this code shrunk down to that last little bit? How did that process work?
+
+My goal was to make these functions small, and I call this the first rule of functions – the first rule is that they should be small, the second rule is they should be smaller than that. I want to turn the knob up on this really high; I want the function small, really small. How small should a function be? Let's see what's the proper size for a function – how many lines should it be? One, for three sit on your screen.
+
+That was the old rule by the way back in the 80s when we first got screens. Does anybody remember when we first got screens? But there was a time we didn't have screens; we wrote our code on paper in the early days of programming. Programmers did not know how to type; we had no keyboard skills, and we wrote the code in pencil and we had other people enter it into punch cards for us, but then eventually we got screens.
+
+
+00:56:1.83
+
+
+Small should have function, let's see what's the proper size for a function. How many lines should it be? One for three sit on your screen that was the old rule by the way back in the 80s when we first got screens. Does anybody remember when we first got screens? But there was a time we didn't have screens; we wrote our code on paper in the early days of programming. Programmers did not know how to type; we had no keyboard skills, and we wrote the code in pencil, and we had other people enter it into punch cards for us. But then eventually we got screens, and we started typing ourselves that was in the 80s, and those screens were typical, a screen was 24 lines by 72 columns. Why 72 columns? Yes, part holes on the punch card there were 80 columns on a punch card, the last eight were sequence numbers, so we only needed 72 on the screen that's the reason they were 72.
+
+You didn't even know they were 72 did you? Well now you know, and the rule came about: your function should fit on a screen. Well that meant that the functions had to be about 20 lines of code – is that the right size? I have a better rule: a function should do one thing; a function should do one thing that's the rule for how big a function should be. It should do one thing, but now we need to define what one thing is; what's one thing?
+
+What idea are you using? I hear people going, "IntelliJ, IntelliJ" – who's using IntelliJ? Oh yeah, tell Jay it's the best idea; it really is the best idea out there. There's just nothing better, is anybody using anything else? If you are, I'm sorry what is it – eclipse and well VI, you know everybody has to use VI from time to time cuz you've got to edit some text file, and there's just no easier way to go; bij jkkk, it's fine right, fine. But if you're editing code, you don't want to use VI for that cuz that's a pain, so you use something like IntelliJ that's nice.
+
+Okay, IntelliJ, it's got a refactoring menu, one of the menu items in there is called extract method; who's used extract method? We can add everybody uses extract method – that's good. Okay, so now you know how extract method works. I'm going to define one thing a function does one thing if you cannot meaningfully extract another function from it. If a function contains code and you can extract another function from it then very clearly that original function did more than one thing because you could extract something from it.
+
+So, I want all my functions to do one thing, and that means I must extract and extract and extract until I cannot extract any more. I'm going to take all the functions in the system and explode them down into a tree of tiny little functions – optimally extracted, maximally extracted at this point there are people in the room going, "This guy's nuts; he's insane." I'm not going to do that if I did that I'd have thousands of little tiny functions, and I would drown in a sea of tiny little functions.
+
+00:59:3.36
+
+
+Because you could extract something from it, so I want all my functions to do one thing, and that means I must extract and extract and extract until I cannot extract any more. I'm going to take all the functions in the system and explode them down into a tree of tiny little functions, optimally extracted, maximally extracted at this point. There are people in the room going, "This guy's nuts; he's insane." I'm not going to do that if I did that, I'd have thousands of little tiny functions; I would drown in a sea of tiny little functions.
+
+No, you will not drown in a sea of tiny little functions, and there's a simple reason why: you're not going to drown in a sea of little functions because you're going to have to give those functions names. You'll have to name them, and as you name them, you'll have to move them into appropriately named classes and appropriately named packages and appropriately named source files and modules. And you will create a tree, a semantic tree of functions that you can follow by name.
+
+Now, you may not believe me, but let me make a few points. I'm going to draw for you a function that I wrote in 1988, probably called "gi," stood for graphic interpreter. It was 3,000 lines long. I'm going to draw it for you, not all the code, just the shape of the code. You recognize that, don't you? And that was the shape of the code. Well, it was actually more complicated than that, but look at that shape and see if you can tell if there's some part of your brain that relaxes because you see that shape.
+
+There is some part of your brain that could - oh, why does that happen? Because when people get very used to a large function or a large module, you've been working in it for months. You know it; you know it really well; you know it geographically; you know it by its landmarks; you know the shape intimately. And look at that shape - rotate that shape 90 degrees. It looks like the horizon. Humans evolved to know where they are on the planet by staring at the horizon. They know over there, by those peaks, that's where the watering hole is, and the saber-toothed tiger wanders over there.
+
+So you look at that shape, and some part of your brain goes, "Yeah, that looks like home." Now, this was written in C, by the way. If someone had come to me in 1988 and said, "You know Bob, this 3,000-line function does a lot more than one thing," I would have said no; it can't. It interprets graphics because the whole notion of one thing was so horribly subjective at the time.
+
+But now I know how to make it objective: extract, extract, extract until you cannot extract anymore. Now, let's assume that this function written in C has some variables where were these variables in C? The local variables of a C function - where did you put them at the top? That's right; C programmers.
+
+
+01:02:6.81
+
+Here is the processed transcript:
+
+
+Now, this was written in C by the way. If someone had come to me in 1988 and said, "You know Bob, this 3000 line function does a lot more than one thing," I would have said, "No, it can't; it interprets graphics because the whole notion of one thing was so horribly subjective at the time." But now I know how to make it objective: extract, extract, extract until you cannot extract anymore. Now, let's assume that this function written in C has some variables where were these variables in C? The local variables of a C function - where did you put them? At the top, that's right; C programmers in the room know, right? You still have your copies of Kern and Richie sitting on the shelf, don't you?
+
+Okay, let's say that there's a couple of variables here: int I and J. Good. Now, let's say that this indent right here manipulates I and J, and it does this; it says, "I equals 0, and J equals 2." Okay, semicolon good. Now, you want to practice extract until you drop? Do you want to do what I've just told you to do - extract, extract, extract, so you highlight that indent with your mouse and you invoke the extract method function of the IDE, and the IDE will come back with an error message and say, "I can't extract it because it changes two variables, and I can't extract code that changes two variables." Well, what are you going to do now? You want to extract it, but you can't because it changes two local variables. What are you gonna do now - make them global? That works perfectly; you think I'm joking, don't you? But now look - you can extract that and you can extract this one into another function. So now, I've got two functions; I've extracted them out. I can take that one and extract it; yeah, I can take that one and extract it, and I've got something very interesting here.
+
+Now, I have a set of functions all of which manipulate a set of variables - what's it called when you have a set of functions that manipulate a set of variables? That's called the class. There was a class hiding inside this big function, and if you think about it, of course, there are classes that hide inside big functions because big functions have a whole bunch of variables and a whole bunch of indents that manipulate those variables. So, of course, every large function is really a class with a bunch of little tiny functions inside it, and if you start extracting and extracting and extracting, you will begin to identify these classes that you would otherwise not have identified, and you'll be able to put them in appropriate names and spaces and allocate them nicely and partition your code well.
+
+This is what happens when you start to extract and extract and extract - you find the true object-oriented structure of the system that you're trying to design. We're all object-oriented designers; we all use object-oriented languages - which language are you using? Well, you're doing [something], but I'm not sure exactly what it is, so let's just leave it at that.
+
+
+01:05:7.60
+
+
+Of little tiny functions inside it, and if you start extracting and extracting and extracting, you will begin to identify these classes that you would otherwise not have identified and you'll be able to put them in appropriate names and spaces and allocate them nicely and partition your code well. This is what happens when you start to extract and extract and extract; you find the true object-oriented structure of the system that you're trying to design.
+
+We're all object-oriented designers, we all use object-oriented languages. What language are you using? Well, you're doing intelligent must be doing Java right, everybody's doing Java. Who's doing Java? Oh, who invented Java and when and why? His name was James Gosling in the year 92 or 93; why did he invent this language? Oh, someone said it good, good, okay, yes he was he worked at Sun Microsystems in the contract programming division and they got a contract to write the code for a cable television set-top box.
+
+Now, son was dedicated to C++ at the time so he was supposed to write this in C++, but he hated plus plus. Anybody here hate C++? Okay, fine; well, now you know why right. He hated C++ and decided he would write his own language which he called oak or oke, Oh a K, oke, lovely fine. He got it all to work, and life was good, and then the contract didn't go through, and the language went in the garbage bin where it belonged; that would have been the end of it except for an accident of history.
+
+The accident of history is very interesting because Sun Microsystems was a hardware company they sold pieces of metal they sold chunks of hardware and their whole marketing scheme was about selling hardware, and they realized in the early 90s that the best way to sell hardware was to win the hearts and minds of programmers first. That time had been realized that no, no, no it's actually programmers who make these buying decisions because they influence the executives never underestimate your power, you're the ones who know.
+
+So son says how are we going to win the hearts and minds of programmers? What better way than to give them the language of the Internet? And so they looked around on what language should we use and here's Gosling over in the corner and he reaches into the garbage can and he takes this oak thing out and he says you could use this one, I think. Executives in the market ears, I'll say I have fine that's fine if I don't like the name it should have some better name something stimulating like coffee dalla; and they won the hearts and minds of the programmers.
+
+You'd like to think that Java was created out of some bursts of creative energy but it was foisted upon the programming community as a marketing tool to win your hearts and minds it was a manipulative event. Keep that in mind where did C# come from, Java? It is Java; Microsoft just took it does anybody remember visual J++ right make yourself familiar with him and Sun Microsystems said hey you can't do that and Microsoft said oh ok we'll change...
+
+How much indenting do you think you would do if you extract and extract and extract?
+
+
+01:08:7.02
+
+
+They won the hearts and minds of the programmers. You'd like to think that Java was created out of some bursts of creative energy, but it was foisted upon the programming community as a marketing tool to win your hearts and minds. It was a manipulative event; keep that in mind.
+
+Where did C-sharp come from? Java, it is. Microsoft just took it. Does anybody remember Visual J++? Make yourself familiar with him, and Sun Microsystems said, "Hey, you can't do that." And Microsoft said, "Oh, okay, we'll change..." Ah, how much indenting do you think you would do if you extract and extract and extract? How deep will your indenting be if you extract and extract an extract? One or two is about it; usually one. Well, actually, usually none – right just open brace, one indent, couple of lines of code, close the function. Will really be about three or four or five lines long – something like that.
+
+Every once in a while, you'll get a six liner. Switch statements tend to get longer. You don't like switch statements; so, you don't have too many of those. I hope. Because they're evil – switch statements are bad things to have around. Really, the same is true with if-else statements. We don't want those either, so we tend to give these little tiny functions.
+
+Now, think of what happens to normal code. Take an if statement. If you are extracting and extracting and extracting, what is the body of the if statement? It's a function call – yes, and it has a nice name that tells you what the function is going to do. So, you say, "If something then do this." It reads like well-written prose. What's in the parentheses of the if statement? A function call with a nice name that tells you what you're testing – if employee is too old, fire employee. It works perfectly; right, it reads like well-written prose.
+
+How many arguments should a function have? Well, zero is a good number – right? Because it's really easy to understand a function that takes zero arguments. But you don't have to worry about any if statements in there that are checking the arguments for anything. There's no argument; one is not too hard to understand. One argument going into a function is pretty easy – that's like mathematical f of X, we kind of get that. Two arguments going into a function – yeah, it's okay; you know the human brain is pretty good at keeping two things in order. There are only two different ways to order them, so not too hard.
+
+Three arguments – it's a little hard. How many ways are there to order three arguments? Six – yes, it's n factorial. So, six is hard. Now, humans can probably do that sort of thing. What about four? How many ways are there to order four arguments? Twenty-four – twenty-four different orderings. What about five? One hundred and twenty ways – is n factorial big crime; enormous, fast so probably don't want any more than about three arguments in a function – that's the way I like to limit it. I don't like to have more.
+
+
+01:11:12.59
+
+Here is the processed transcript in the desired output format:
+
+
+At keeping two things in order, there's only two different ways to order them, so not too hard. Three arguments are a little hard – how many ways are there to order three arguments? Six, yes, it's n factorial. So, six is hard. Now, humans can probably do that sort of thing. What about four? How many ways are there to order four arguments? Twenty-four, twenty-four different orderings. How about five? One hundred and twenty ways – is n factorial big crimes enormous ly fast so probably don't want any more than about three arguments in a function, that's the way I like to limit it. I don't like to have functions that take more than three arguments.
+
+By the way, there's another debate here – if you have a function and you want to pass six things into it, those six things are so cohesive that they can be passed into a function together. Why aren't they already an object? This is an interesting debate to have here. You probably never need to pass more than three things into a function, so I like to use that as a soft rule – don't want to see a long comma-separated list of arguments, that seems to me to be rude.
+
+I would like it to be polite – keep the number of arguments down to two or three. Create objects if you have to use other strategies to get things into functions by creating objects and data structures, things like that. What types of arguments should you never pass into a function? Boolean's – mostly never is probably a better way to put that don't pass boolean z' into functions why not well because if you pass a boolean into a function there must be an if statement in that function and that if statement has two branches, the normal branch and the else branch. Why not just separate them into two functions, call the one in the true case and call the other in the false case?
+
+Have you ever read code that has boolean arguments? It's rude. Now, do this: comma 5, comma 6, comma true – what does the true mean? I don't know it must be true though. And here's how you read this code when you're reading this code, you stare at that boolean and go, "Oh [ __ ] wow! The author probably knew what he was talking about." And you walk away; you're gonna go read what the boolean does – is probably some stupid if statement in the middle of the function. Don't pass booleans; they're just annoying.
+
+Now, that can't be a hard and fast rule because there are times when you want to pass a boolean around for example, you are setting the state of a switch, you know sets which bool – ok fine. But don't use it as a little testing argument into functions that's just rude. It's annoying. Another thing that's rude is output arguments – arguments that are passed into a function for the purpose of collecting the output nobody understands that right.
+
+You're reading along and you've probably all had this experience where you're reading along and you read this line, and there's an argument at the end of the function call, and you're not quite sure why it's there – it seems out of context; it's just a bizarre argument. But you've got this vertical momentum as you're reading who's...
+
+01:14:17.04
+
+
+Don't use it as a little testing argument into functions that's just rude, it's annoying. Another thing that's rude is output arguments that are passed into a function for the purpose of collecting the output. Nobody understands that right? You're reading along and you've probably all had this experience where you're reading along and there's an argument at the end of the function call, and you're not quite sure why it's there. It seems out of context; it's just a bizarre argument.
+
+But you've got this vertical momentum as you're reading, who's had this experience right? You're reading down, and there's something about this line that puzzles you, but you've got this nice vertical momentum so you keep reading. But a little process is started in your brain, and this little process starts yelling at you louder and louder: "You didn't understand that last line! You didn't understand that line!" Your eyes are torn back up to look at that line, and this process in your head takes your head and moves it back to stare at that line. This is a double take, you know? A double take is like this...
+
+That code that makes you do a double take is rude; it's rude code. It forces you to stop your reading and go back. So you don't want to have these double take moments in the code. There's another author who says this is the principle of least surprise: make sure that your code is not surprising. Do one thing, yes, I did that. Did that one? Yes, yes, that's all the abstraction at the same level; yes, extract to you drop... Avoid switch statements. What's wrong with them? They break. Oh, but you might forget them. Yes, okay, good.
+
+So, switch statements: what goes wrong with them? What do they do more than one thing, which is true? Let's say that we've got a switch statement that switches on the type of a shape...
+
+01:17:21.76
+
+Here is the processed transcript:
+
+
+Will there be well, you're going to have to have a switch statement. You draw a shape, you'll have to have another one when you rotate a shape and another one when you erase a shape and another one when you drag a shape or in fact every time you do anything to a shape, you'll have to have a switch statement. Now, what goes wrong? You add a new type of shape; what happens when you add any type of shape? You've got to find all the switch statements you've got to go through the whole code, you've got to find all the switch statements; are you going to find them all? Are they all switch statements? They might some of them might be if-else statements and then there's this problem: rotate a shape. What do you do in the circle case? Nothing, there's no case for the circle so the programmer does some nice logical optimizations.
+
+Here's the problem now. You've got to add a new type of shape, rhombus, and you've got to find every switch statement in the system; you've got to investigate every switch statement in the system logically decoding them to make sure you put the rhombus part in just the right place. And this is fragile; it breaks easily; it's hard to do; it causes lots of difficulties. What's the solution? Polymorphism, of course! We don't want to have a switch statement; we want to have a base class called shape and we want to have subclasses for triangle, circle, square, rectangle, and all of these interesting derivatives. And then we can put all of those functions into the derivatives; we can put the draw function and the rotate function and the drag function and the square file – all of those functions can go into the derivatives.
+
+Now, what happens when we add a new shape? What changes in the system when we add a new shape? We have to add a new file, new class, new subclass, yes! But nothing else in the system changes. There are no such statements; the switch statements are all gone. Nothing else in the system changes. This is called the open-closed principle: the open-closed principle says that a system or module should be open for extension but closed for modification – you should be able to extend the behavior of a module without modifying that module. And how do you do that? Well, you do that by creating base classes and having derivatives. Our system can now be extended with new shapes without modifying anything in the system. We have to add something to the system; we don't have to modify anything. This is one of the reasons we don't like switch statements – just one! There are other reasons we don't like switch statements.
+
+
+01:20:22.78
+
+
+Here's a switch statement with a bunch of cases. It's in a module, and each of these cases does something, but let's say in this particular case, these cases call out to other modules that look at the dependency structure here. We've got a single module that throws a whole bunch of dependencies out to other modules, these are source code dependencies. The switch statement must import all of these called modules, so the import statement is a long import statement. There's a source code dependency going from the switch statement to every one of these outgoing modules.
+
+Now we've got other modules in the system that depend on the switch statement. If I make a change there, what has to recompile everything? Everything has to recompile, and then everything to the left of the switch statement has to be redeployed because it's all getting recompiled. Switch statements act as a dependency manager or a dependency magnet; they throw out a big net of dependencies that cause it to be difficult to independently deploy modules.
+
+Do you independently deploy? Do you do you move your system into jar files, or do you partition your system into jar files? What is a jar file, anyway? It says Java archive, which is what jar stands for. Fine, thank you, but what is the intent of a jar file? What is the equivalent in dotnet, a DLL? What does it mean to be dynamically linked?
+
+First of all, what does it mean to be dynamically linked? Everything gets loaded at runtime; all the external variables get linked at runtime, that's what a jar file is – it's a runtime linking loader. Does anybody remember the 80s when we would execute absolute binaries? Oh yeah, some guys here were C programmers in the 80s. Right again, how did you do this right? You would compile dot C files into dot o files that were object files and collect all your files, then link all the o files together into a dot XE, and then you could execute the XE.
+
+
+01:23:27.70
+
+
+How did you do this? You would compile dot C files into dot O files that were object files, and then you'd link all those files together into a dot XE file, and then you could execute the XE. By the way, the longest-running effort there was the link; the link took forever because disks were slow, and we didn't have a lot of memory in those days. But as we got into the 90s, that really got faster – the disks got smaller and faster and really tiny and much more reliable, and link time started to shrink like crazy.
+
+Microsoft was one of the first ones to say, "Hey, we could use that to dynamically link," so they created ActiveX. Anybody remember ActiveX? Horrible stuff, okay? And then along comes Java, and we've got jar files and DLLs – life is good! So a jar file is there so that you can independently deploy chunks of your system now.
+
+What would you like to independently deploy without having to deploy everything? Well, modules are the right answer, but which modules? What modules would you like to deploy separately from which other modules, or which parts of the system changed capriciously for stupid reasons – the business requirements change for stupid reasons, but it's not for stupid reasons. The stuff that changes for stupid reasons is the GUI.
+
+There are people who just say, "I don't like this color; this color should be a different color." I don't like to say, "I don't like the shape of this thing; that should be around." And let's take that page and move stuff around on it has nothing to do with the business rules at all – it has something to do with some marketing guys' idea of what would look better on the screen. How many of you have faced the problem that when there's a change to the GUI, it breaks a whole bunch of business rules? You don't want that to happen.
+
+You want to isolate the GUI from the business rules. We're going to talk about that tomorrow and we talked about clean architecture, so what we'd like to be able to do is independently deploy the GUI from the business rules independently deploy the database from the business rules, so that if there's a change made to the GUI, we can redeploy the GUI without redeploying the rest of the system.
+
+And we can do that if we are very careful not to throw switch statements all over inside the systems – that was why we don't like switch statements. There is a letter from my wife; okay, I'm gonna read this. There is no water in the building because a pipe broke in the street, and this problem might be resolved before 11 o'clock. How are your bladders? You can continue until 11:00.
+
+I see we're not going to stop at 10:45 – I get it; they're trying to tell me this so I actually didn't have to read this to you if there is still no water at 11 o'clock, we'll be doing an announcement before that, so okay, fine. All right, we understand. Thank you, thank you. Got it! Now all right, I'm going to talk about names a little bit later; I've talked about arguments already – good and flag arguments.
+
+01:26:41.06
+
+
+Pipe broke in the street, this problem might be resolved before 11 o'clock. How are your bladders? You can continue until 11:00. I see we're not going to stop at 10:45; I get it. They're trying to tell me this, so I actually didn't have to read this to you if there is still no water at 11 o'clock, we'll be doing an announcement before that. So, okay, fine. All right, all right; we understand. Thank you, thank you. Got it.
+
+All right, 11:00 now. All right, I'm going to talk about names a little bit later. I've talked about arguments already - good and flag arguments, and output arguments. No side effects, what's a side effect? So, the classical definition of a side effect is a change to the state of the system. If you call a function, and that function causes the system to change state, then that function had a side effect.
+
+The function open has a side effect because it leaves a file open; the function new has a side effect because it leaves a block of memory allocated. Side effect functions change the state of the system. Side effect functions come in pairs - there's open and closed, new and free are new and delete in C++ and Java. We fixed that problem with semaphores, season release, side effect functions come in pairs like SIF always to there now.
+
+How good are we at managing pairs of functions like this? For example, how good are we at managing Alec and free? The answer to that is that we're terrible at managing that, and the obvious evidence of our terrible ability to manage pairs of functions is that in modern languages, we've invented a horrible hack to allow us to forget about managing pairs of functions. That horrible hack is called garbage collection.
+
+I would not want to program without garbage collection because garbage collection makes it much easier to write safe code, but you must admit that garbage collection is a crutch; it's not reasoned. You did not write the code in a reasoned way; you did not free everything you allocated. Instead, what you did is said the system will take care of it and okay, fine. We have written this horrible hack; we've declared that we're going to depend upon it; we've acknowledged that we need the crutch.
+
+But allocation and freeing is not the only side effect function there are many other side effect functions that you and I have to deal with like open and close. Does anybody see a system crash because too many people forgot to close files? Yes, and you leave a bunch of file descriptors open in...
+
+01:29:43.37
+
+
+Did not free everything you allocated instead. What you did was said, "The system will take care of it," and okay, fine. We have written this horrible hack. We've declared that we're going to depend upon it. We've acknowledged that we need the crutch. But allocation and freeing is not the only side effect function there are many other side effect functions that you and I have to deal with, like open and close. Does anybody see a system crash because too many people forgot to close files? Yes, and you leave a bunch of file descriptors open in the operating system, and eventually you run out of file descriptors, which is called a file descriptor leak. Has anybody seen a system crash because all the graphics contexts got leaked or the semaphores didn't get closed? Anything that comes in a pair like that will suffer the same fate as memory used to suffer when we had memory leaks.
+
+By the way, you can still have memory leaks in Java; you just have to work really hard at it. So what do we do about this problem of controlling pairs of functions? Pairs of functions must be called in the right order. You cannot close a file before you open it. You cannot free memory before you allocate it. If you call them in the wrong order, it's a logical inconsistency. How many of you have debugged systems spent days and days debugging a system only to find that you can make it work if you change the order of two function calls, and you don't know why? But somewhere in there, there's some side effect, and if you just change the order, oh, that makes everything work.
+
+What can we do to manage that? Well, if you've got lambdas in the language, it makes things a lot easier. It makes things a little bit easier. Remember that the lambda is just a class, and it's a class with one function in it called execute. You could have written that yourself, but they decided to put it in the language.
+
+Let's say that we want to make open safe. I think in the Java library now, they actually do this. Okay, here's our open function. Our open function is going to be a void; it doesn't return anything, and it's going to take a filename so that's a string that would be the file that we're going to open. And then we're going to pass into it a lambda, and this will be called process of course I'm not using Java syntax but you get the point.
+
+Okay, there's the open brace. Now what do we do? Well, first thing we're going to want to do is we're going to really open that file. So we're going to call the low-level open function. Here, we say file F equals file dot open of FN. Good. So now we've got the open file. The next thing we do is we say process that file. So now we're calling the lambda and now we say file dot close.
+
+01:32:45.17
+
+
+Then, we're going to pass into it a lambda and this will be referred to as process, of course. I'm not using Java syntax, but you get the point. Okay, there is the open brace now; what do we do? Well, first thing we're going to want to do is open that file, so we're going to call the low-level open function, and here we say "file F equals file dot open of FN, good." So now we've got the open file. The next thing we do is process that file, so now we're calling the lambda and now we say "file dot close." And return; this is a simple function that deals with the side effect. This function does not have a side effect because it leaves the system with the file closed, so the side effect is dealt with inside of this function. You don't have to remember to close it; what you do have to remember to do is pass in the lambda that processes the open file. This is a very common procedure for dealing with side effects, so you can try to get your side effects under as much control as possible by passing a lambda into your system.
+
+If you don't have lambdas in your language, then you could use a command object - a simple class that has one function in it called execute. And then you pass in the appropriate derivative data. Side effects doop-doop; yes, good. Command query separation: a function that returns void must have a side effect if it doesn't have a side effect there's no point in calling it. So a function that returns a value should not have a side effect. This is a convention that we like to follow called command and query separation. Commands change the state of the system, therefore they return void; anything that returns a value by convention will not change the state of the system, and that way when you see a function that returns a value you know it's safe to call it; it will leave the system in the same state it was found in. This is a convention that I like to follow - the language doesn't enforce it, of course, but I like to follow it because it allows me to keep track of side effects.
+
+To prefer exceptions to returning error codes - do I even need to go over this? Dude, use since exceptions a lot; everybody's using exceptions in Java. Good, good, good. Does anybody remember how awful exceptions were in C++? Okay, so we didn't use them in C++ and Java; they're fairly safe. It is better to use an exception than to return an error code. I'm not going to belabor that point, but I will make another point when I write a try block the only thing in that function that has the try block is the try block. I don't want to have a lot of code before the try block if I've got a function that throws an exception; the first executable statement in that function is going to be try, and then there will be a single function in the try block - that's the function that actually throws the exception.
+
+
+01:35:46.58
+
+Here is the processed transcript:
+
+
+C++: okay, so we didn't use them; I don't use them in C++ and Java. They're fairly safe; it's better to use an exception than to return an error code. I'm not going to belabor that point, but I will make another point: when I write a try block, the only thing in that function that has the try block is the try block itself. I don't want to have a lot of code before the try block; if I've got a function that throws an exception, the first executable statement in that function is going to be try, and then there will be a single function in the try block that's the function that actually throws the exception.
+
+And then there will be a closed brace, and then the catch blocks, and a finally block if necessary; and then no other code in the function. I don't want anything in the function except the try block; I don't want any prefix code in that function, or any suffix code in that function - just the try block.
+
+Because error processing is one thing, so I want the try block completely contained by a function, and I never ever ever want nested try blocks. There's a rule in software called the DRI principle: don't repeat yourself; this has to do with duplicate code. You saw some duplicate code in that original code that I threw up on the screen a little bit earlier - that code was obviously copy-and-pasted.
+
+We'd like to avoid duplication as much as possible, because it's sloppy if you do. You copy and paste a bunch of code; it's just sloppy to leave it in that state. What you'd like to do is move the copied code into some function and call of a function - of course sometimes you copy the code and then change the code you've copied, so that means you're probably going to have to put it into a function that has some arguments.
+
+But that's all fairly easy to do; so we don't like duplicated code; we don't like code that's kind of duplicated. We ought to be able to move those into functions, but what do you do when it's not the code that's duplicated - it is the loops that are duplicated?
+
+How many of you have seen this problem where you've got a complex configuration data structure to walk? This complex configuration data structure has to have a big nested bunch of loops - a bunch of while loops and if statements that allow you to walk through the Kombi, the complex configuration data structure. And then you finally get to the end nodes in there and you've got a bunch of processing code that processes the end nodes.
+
+And then you see that same loop repeated over and over and over again inside different parts of the system as the different parts of the system walk different parts of the configuration database. How can you get rid of that duplication? One of the answers to that is: if you've got lambdas, you can put that nice looping structure into a function that takes a lambda argument - and then you pass the processing code into the lambda argument.
+
+So you can get all of those duplicated loops down into one, and then just pass a lambda in or pass an object that takes a single parameter which is a function. We've got about 10 minutes left; I'm gonna lighten the mood a little bit - structured.
+
+01:38:44.51
+
+Here is the processed transcript:
+
+
+System walk different parts of the configuration. Database, how can you get rid of that duplication? One of the answers to that as well if you've got lambdas, you can put that nice looping structure into a function that takes a lambda argument and then you pass the processing code into the lambda argument so you can get all of those duplicated loops down into one and then just pass a lambda in or pass an object that takes a single parameter which is a function.
+
+We're going to lighten the mood a little bit. Structured programming, what is it? What is this thing called structured programming when was it invented who invented it why? Michael Jackson no actually although he did a lot of books on structured programming, it was invented by Edsger Dijkstra here in the Netherlands. Edgar Dijkstra was the first programmer of in the Netherlands one of the first programmers in the world but the very first programmer in the Netherlands.
+
+He survived the Nazi occupation of during World War two and went into school. He wanted to become a nuclear physicist, he saw the very first computer in the Netherlands and fell in love with it. He wanted to study software but he went to his advisor and said I there's no body of knowledge here, there are no disciplines there's no formalism, I don't think my peers will take me seriously if I study computers.
+
+And his advisor said well Metzger maybe you will be one of the people who will invent those formalisms and disciplines and add to the body of knowledge. And Edsger Dijkstra took that as a challenge and became the Netherlands first programmer. He went on to study software in those very early days in the 1950s.
+
+Interesting sidenote, he got married I don't remember the date but it was in the late 40s or early 50s that he got married and he had to put his occupation on his marriage license and he put programmer and the officials wouldn't accept it because that wasn't a known profession. So he changed it to nuclear physicist, he said he made the more difficult choice.
+
+Programming was more difficult than nuclear physics in 1968 Dijkstra wrote a letter to the editors of one of the famous magazines at the time and he said that go-to was considered harmful. Very famous note, and it kind of caused an uproar in the tendons in the software community because during those days, go-to was how we got things done.
+
+We used to go-to for everything we had if statements that would have go-to's in them. We didn't have languages that had while loops in them; we would just use go-to's all over the place. Anybody here remember Fortran? Yeah, since go-to's were for everything and so Dijkstra comes along and says yeah go-to is a problem, and the world kind of went nuts for about five years now we didn't have a Facebook in those days; you couldn't flame anybody right.
+
+So what you did instead was you wrote letters to the editor of the trade journals.
+
+01:41:55.92
+
+Here is the processed transcript:
+
+
+To begin with, everything we had were if statements that would have gone to Xin them. We didn't have languages that had while loops in them; we would just use go twos all over the place. Anyone here remember Fortran? Anyone, for that matter, add weights before trying programmers in the room - yeah! Since go two's are for everything, and so Dijkstra comes along and says, "Yeah, go to Zura problem," and the world kind of went nuts for about five years.
+
+Now we didn't have a Facebook in those days; you couldn't flame anybody right. So what you did instead is you wrote letters to the editor of the trade journals, and people would write the most scathing letters to the editor, saying things like Dijkstra's an idiot because of this, and other people would say no, Dijkstra's a god because of this, and these letters went back and forth until it all settled out. Do you have a go-to in your language? No, you don't! And no modern language has a go-to, either.
+
+Some modern languages do reserve the word did you know that go-to is a reserved word specifically so that it cannot be implemented right. Dijkstra won that battle; he won it by all the languages beginning to adopt the structure. Now why did Dijkstra not want go twos? What was harmful about them?
+
+Dijkstra was an interesting fellow who wanted to turn software into mathematics. He wanted to create a set of postulates and then a set of theorems, like Euclidean geometry. His vision was that you and I would write applications by adopting well-proven theorems and then writing little lemmas to adapt them. That was his idea - there would be this vast library of fear-proven software.
+
+So he began to work through the mechanics of how you prove software correct, and the mechanics were fascinating. What he discovered was that you could write a simple proof for any two sequential lines; you could write a slightly more complicated proof for an if statement to prove a loop correct. You had to use induction so that was a little more complicated.
+
+But bit by bit, he was able to build up a simple structure of mathematical proof. But then he noticed something - there were certain algorithms that could not be proven correct; there was no rational way to prove them correct. And he discovered that those algorithms were the ones that had unrestrained go twos.
+
+This is actually something Turing had proved in 1936, it's the halting problem. It goes back to the halting problem of 1936 which is that there are certain algorithms that cannot be proven correct - the reason they cannot be proven correct is because they have unrestrained go twos.
+
+He fell back on another theorem that two other guys had written about the same time, which was that every algorithm can be composed of three structures: sequence, selection, if-then-else, and iteration loops. Every algorithm can be written out of those three structures. So Dijkstra said, "Okay, no more go deuce! Everybody has to use these three structures, that will guarantee that the algorithms can be proven correct."
+
+We never bothered to prove anything correct.
+
+01:44:57.96
+
+
+Be proven correct, the reason they cannot be proven correct is because they have unrestrained growth. He fell back on another theorem that two other guys had written about the same time, which was that every algorithm can be composed of three structures: sequence, selection if-then-else and iteration loops. Every algorithm can be written out of those three structures. Dijkstra said, "Okay, no go deuce, everybody has to use these three structures that will guarantee that the algorithms can be proven correct." We never bothered to prove anything correct. Dijkstra's whole vision failed; we don't prove our software correct; we fell back on something else. Dijkstra's vision was this mathematical superstructure like Euclidian geometry. We do not have that; Dijkstra's vision failed, but we do have something else. There is a branch of knowledge that you and I risk our lives on every day; our lives depend on this branch of knowledge. Every day, it cannot be proved correct, and yet we very happily risk our lives with it every day. This branch of knowledge is called science. Science is a set of conjectures and hypotheses that cannot be proven correct; experiments can prove them false but never true. You and I risk our lives every day on things that are not proven correct.
+
+We have not proven that airplanes can fly right; the science is not proven correct, it has simply been surrounded with so many tests that there's no point in saying that it's not correct anymore. Software could be proven correct, but we abandon that; we gave up on it; it's too hard. But we can test it; we can use science and we can write tests that demonstrate that the software is not failing. We don't know if it's correct, but it's not failing; we treat software like a science not like mathematics. This was Dijkstra's failure; Dijkstra thought we were headed towards mathematics or not; we're headed towards of science, and we prove our software not incorrect.
+
+I'm sorry for the double negative; that's the only way to say that we don't prove our software correct; we demonstrate that it is not incorrect by surrounding it with tests. How many of you write tests? Okay, so how many of you write tests for every line of code that you write? That's a much smaller number isn't it? Why would that be? Why would you not test every line you wrote? What would motivate you to bypass testing lines that you wrote? Now you might say okay well I'm testing the whole system, yes, but are you testing the individual lines that you wrote? We'll talk about that later, but I think it's 11 o'clock and it's the water working.
+
+
+01:48:1.09
+
+Here is the processed transcript:
+
+
+Motivate you to bypass testing lines that you wrote, and I'm gonna write these lines. I'm not going to test them - why would you do that if they answer that question? It's part of the ethics issue here. Now, right - why would you write code and then not test it? Now, you might say, "Ok, well I'm testing the whole system." Yes, but are you testing the individual lines that you wrote? We'll talk about that later, but I think it's 11 o'clock and it's time to wrap up.
+

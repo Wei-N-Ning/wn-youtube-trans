@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcribe + Summarize YouTube Video</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Transcribe + Summarize YouTube Video</h1>
+        <form id="submissionForm">
+            <div class="form-group">
+                <label for="youtube-video-url">Youtube Video URL (required):</label>
+                <input type="text" id="youtube-video-url" name="youtube video url" required>
+            </div>
+            <div class="form-group">
+                <label for="model-name">Model Name (default to gemma2:9b):</label>
+                <input type="text" id="model-name" name="model-name">
+            </div>
+            <div class="form-group">
+                <label for="temporal-segmentation-option">Temporal Segmentation Option (default to 180,6):</label>
+                <input type="text" id="temporal-segmentation-option" name="temporal-segmentation-option">
+            </div>
+            <button type="submit" id="submitBtn">Submit</button>
+        </form>
+        <textarea id="output" readonly></textarea>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

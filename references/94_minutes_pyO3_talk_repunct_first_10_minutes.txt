@@ -1,0 +1,55 @@
+Getting different programming languages to talk to each other can be a really tricky thing. I remember a few years back, I had this job writing Clojure, which is the Lisp that runs on the JVM. I got into this language interop discussion with my colleague because he was saying that Clojure's interop with Java is awful. That really surprised me because I think it's great. You know, it's lightweight, it's easy to use, works out of the box - what more can you ask?
+
+We could have had this lovely old argument about it, saying "I'm right, you're wrong," but we made the classic mistake of listening to each other and found out that we actually basically agreed. Clojure's interop with Java is terrific, but that only helps you so much when you're connecting such fundamentally different languages. Java explicitly builds up the world from mutable objects, and Clojure explicitly says that's the whole problem.
+
+The challenge isn't getting two languages to communicate with each other; the challenge is that fundamentally they speak different languages. I had that in mind when I sat down to talk to David Hewitt. He's the principal committer to PyO3, which is a project that aims to make it easy to interop between Python and Rust. I can instantly see how that must be possible. Python can call C, C can call Rust, and vice versa. But the fact that it's technically possible doesn't tell you how well it's going to work.
+
+Python and Rust are quite different languages. They have different ideas about memory management, threading, mutation, errors. How do you make them work together well? How do you make it seamless? That's David's aim with PyO3, and as we discuss it, David has some really lovely, juicy details about how Python's internals work, how Rust's internals work, and all the design work they're doing to make them marry together neatly.
+
+There is an absolute ton to learn from this discussion, not least that with the right design, it might well be possible for two quite different languages to coexist happily. I'm your host Chris Jenkins, this is Developer Voices, and today's voice is David Hewitt.
+
+I'm joined today by David Hewitt. David, how are you?
+
+"I'm very well, thank you. Thanks for having me on the podcast today. I'm really excited to be here."
+
+Oh, it's a pleasure. I feel like I'm going to learn a lot from you today. You've got some really thorny details to talk about.
+
+"Let's hope I can deliver on that promise. Yeah, we can definitely deliver on the thorny part, I'm sure of that."
+
+Rust and Python - tell me how you got started in this because you didn't start the Rust-Python Bridge Project, did you?
+
+"No. It had been going on for a few years before I joined. Maybe there are like two different things that we can pick at here. One is how did I find my way to working on the project, and how did the project itself start. I guess I'll start with my own pathway in because I think it explains a little bit about the motivations for it.
+
+I've been a Python dev primarily, I guess, for maybe 12 years at this point. In all of those jobs to some extent, Python's bottleneck is performance. So you end up tapping down to whether it's libraries like NumPy or other native compiled code to get the full juice out of Python, if you like. In one of those roles, I ended up in a mixed Python-C++ codebase where we were doing this ourselves. I had a lot of experience with both Python 2 and Python 3 - it was that long ago, you know, before we all managed to get away from the Python 2 EOL system more generally in production.
+
+I helped migrate this mixed C++-Python world over to Python 3 and got a lot of experience of how Python was tapping into C++. I basically rewrote those bindings for Python 3 and really got down to the weeds for what's going on in that binding layer. It was actually while I was working in that job that I discovered Rust. This was around the time of Rust 1.0 - I think I might have found Rust at 1.0.3 perhaps, very early in 2015, I believe.
+
+I fell in love with Rust as a hobbyist. I was just programming on it at home and very much enjoying it. Early things I did weren't actually in the mixed Rust and Python space. I was excited about trying out Rust for web frameworks because there was some hype around Rust and WebAssembly. I was also playing around with building Android apps in Rust, which is a mad experiment that's still not very common, but I have a lot of fun every so often with my own personal app tinkering around with that.
+
+Fast forward a few years, I kept finding myself in this role being like, 'I'm mixing Python and C++, and C++ is a very powerful and good language for many use cases, but it's also not super ergonomic. Rust is really ergonomic, and I find it very fun to work with.' So I kept thinking, 'Ah, if only I could use Rust for this instead of C++.'
+
+Fast forward a little bit longer, once I'd actually left that role and was doing other things, I had a bit more time for myself again. I started contributing to PyO3 as one of these kind of first hobbies or fun projects. Over time, I just kept contributing and contributing, and before you know it, I'm the person that's been contributing the most for the longest and sort of have been steering the project."
+
+That's a nice way to get into it because it's not like you took on a role, it's just you happen to be that enthusiastic.
+
+"Yeah, and maybe I've got a selection bias effect here, but I feel like that's true for a lot of the Rust ecosystem. It's grown up over the last decade really, and primarily it's been driven by people who've come along and maybe they've had prior experience that's somewhat relevant to whatever they're building, but they've sort of had the passion to go forward and create it.
+
+There are other Rust libraries like one called Diesel, which is known for being an ORM in Rust. It's not the main one that's used maybe today - there are other choices, but for a long time, this was built by people who, I think, came from Ruby on Rails. They just had the experience, and they went and built the Rust ORM and did a lot for it in that same way."
+
+Yeah, I can see that. There's always a temptation when you learn a new language to bring your favorite designs along for the ride.
+
+"Yeah, you know, ultimately the Rust ecosystem did need all those projects as well, so it was very helpful to have all this growth."
+
+So that makes a lot of sense if you've got all that experience with wrangling C and C++. We need to get into what makes Python to Rust interesting, and I was thinking about this because I have a vague notion of how Python to C works. Tell me if I'm wrong - Python's objects under the hood, Python's types are basically C structs?
+
+"Yes, so the Python interpreter is written in C, and this means that if you've done C and C++ programming, you define your types in a header file, which basically gives you the layout of what the data that you're going to be passing around your program is in memory. It defines other things like the functions you can do on that data - it's kind of like defining your public API in these header files.
+
+The Python interpreter, because it's built in this way, is almost open for extension. They call these native modules 'extension modules,' and it's very much like a part of the Python interpreter's design that you're supposed to be able to go compile these things yourself and interoperate with those C APIs that are defined.
+
+Talking back to that particular point, the idea is that you've got these structures in C, and a Python object is just one of those things. It's got a very specific layout, it's got a few fields in it which really matter. Things like a Python object has a type, a Python object is kind of a dictionary with a collection of keys and values, and it's got a reference count. That's kind of what a Python object is, and that is found in one of these header files as a definition. It's just a PyObject is the structure name.
+
+If you've got more custom Python objects like lists, for example, they all have that same structure at the start of that layout in memory, if you like, and then they might carry extra data further on beside them. But the interpreter can work with all of them in the same way as just a PyObject because their first chunk of memory, if you like, is that PyObject value."
+
+So if I were naively trying to bridge from Python to Rust, my instinct would be to bridge from Python to C and then C to Rust. That feels possible but kind of ugly.
+
+"Your instinct is right, but it's not as bad as you fear. If we go back to the idea of these header files defining the public API of the Python interpreter, if you like, and in so far as actually if you go to the Python main documentation, there's a lot of documentation about what they call this C API. Rust speaks C, if you like. Rust has all sorts of higher-level language features despite being a compiled language, but it's also designed to be interoperable with C. Not on the level where you can feed the Rust compiler a C header and it will know what to do with it, but you can say to the Rust compiler, 'Hey, I have some data here, and this data needs to be laid out in the same way that C would lay out this.'"
